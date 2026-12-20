@@ -130,7 +130,7 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       }
       .bookmark .url { flex: 1 1 12rem; overflow-wrap: anywhere; }
       .bookmark .slug {
-        font-family: ui-monospace, "SF Mono", monospace;
+        font-family: var(--font-body);
         font-size: 0.85rem;
         padding: 0.15rem 0.5rem;
         border-radius: 999px;
@@ -144,6 +144,12 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         font-size: 0.8rem;
         font-weight: 500;
       }
+      .bookmark .sep { color: var(--muted); }
+      .bookmark .url { color: var(--accent); }
+      li.bookmark { box-shadow: 0 1px 2px #0001; transition: border-color 0.15s; }
+      li.bookmark:hover { border-color: var(--accent); }
+      .hint.error { color: #dc2626; }
+      body { background: radial-gradient(60rem 20rem at 50% -5rem, color-mix(in srgb, var(--accent) 14%, transparent), transparent); }
       .empty {
         margin: 0;
         padding: 1.5rem;
