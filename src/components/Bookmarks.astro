@@ -71,6 +71,7 @@
   const header = document.getElementById('list-header');
   const clearAll = document.getElementById('clear-all');
   const hint = document.querySelector('.hint');
+  const defaultHint = hint?.innerHTML ?? '';
 
   let bookmarks: Bookmark[] = [];
 
@@ -137,7 +138,8 @@
 
   function showError(message: string) {
     if (!hint) return;
-    hint.textContent = message;
+    if (message) hint.textContent = message;
+    else hint.innerHTML = defaultHint;
     hint.classList.toggle('error', Boolean(message));
   }
 
